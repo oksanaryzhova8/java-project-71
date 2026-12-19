@@ -2,6 +2,8 @@
 plugins {
     id("application")
     id("com.github.ben-manes.versions") version "0.53.0"
+    id("com.diffplug.spotless") version "6.25.0"
+    id("jacoco")
 }
 
 group = "hexlet.code"
@@ -26,4 +28,43 @@ tasks.test {
 
 application {
     mainClass = "hexlet.code.App"
+}
+
+spotless {
+    java {
+        googleJavaFormat()
+    }
+}
+
+tasks.jacocoTestCoverageVerification {
+    dependsOn(tasks.test)
+
+    violationRules {
+        rule {
+            limit {
+                minimum = "0.80".toBigDecimal()
+            }
+        }
+    }
+
+    classDirectories.setFrom(
+        files(classDirectories.files.map {
+            fileTree(it) {
+                exclude("**/App.class")
+            }
+        })
+    )
+}
+
+tasks.check {
+    dependsOn(tasks.jacocoTestCoverageVerification)
+}
+
+tasks.jacocoTestReport {
+    dependsOn(tasks.test)
+
+    reports {
+        xml.required = true
+        html.required = true
+    }
 }

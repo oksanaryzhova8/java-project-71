@@ -1,4 +1,4 @@
-.PHONY: build install run-dist
+.PHONY: build install run-dist lint test
 
 build:
 	bash -c "./gradlew clean build"
@@ -8,3 +8,9 @@ install:
 
 run-dist:
 	bash -c "./build/install/app/bin/app"
+
+lint:
+	bash -c "./gradlew spotlessCheck"
+
+test:
+	bash -c "./gradlew test"
