@@ -2,6 +2,8 @@ package hexlet.code;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 
 class DifferTest {
@@ -39,6 +41,34 @@ class DifferTest {
                   + timeout: 20
                   + verbose: true
                 }""";
+
+    assertEquals(expected, actual);
+  }
+
+  @Test
+  void testStylishJson() throws Exception {
+    String expected =
+        Files.readString(Path.of("src/test/resources/expected-stylish.txt"))
+            .replace("\r\n", "\n")
+            .strip();
+
+    String actual =
+        Differ.generate(
+            "src/test/resources/nested-file1.json", "src/test/resources/nested-file2.json");
+
+    assertEquals(expected, actual);
+  }
+
+  @Test
+  void testStylishYaml() throws Exception {
+    String expected =
+        Files.readString(Path.of("src/test/resources/expected-stylish.txt"))
+            .replace("\r\n", "\n")
+            .strip();
+
+    String actual =
+        Differ.generate(
+            "src/test/resources/nested-file1.yml", "src/test/resources/nested-file2.yml");
 
     assertEquals(expected, actual);
   }
