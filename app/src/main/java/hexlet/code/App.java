@@ -1,16 +1,24 @@
+
 package hexlet.code;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 import picocli.CommandLine.Parameters;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Map;
 
 @Command(
         name = "gendiff",
         mixinStandardHelpOptions = true,
         description = "Compares two configuration files and shows a difference."
 )
-public class App implements Runnable {
+public class App implements java.util.concurrent.Callable<Integer> {
 
     @Parameters(index = "0", paramLabel = "filepath1", description = "path to first file")
     private String filepath1;
@@ -27,8 +35,17 @@ public class App implements Runnable {
     )
     private String format;
 
+    public static Map<String, Object> readSettings(String filePath) throws IOException {
+        var content = Files.readString(Path.of(filePath));
+        return new ObjectMapper().readValue(content, new TypeReference<>() {});
+    }
+
     @Override
-    public void run() {
+    public Integer call() throws IOException {
+        Map<String, Object> data1 = readSettings(filepath1);
+        Map<String, Object> data2 = readSettings(filepath2);
+
+        return 0;
     }
 
     public static void main(String[] args) {
