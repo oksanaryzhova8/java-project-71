@@ -26,6 +26,7 @@ cd java-project-71
 
 ```bash
 ./build/install/app/bin/app src/test/resources/file1.json src/test/resources/file2.json
+```
 
 Пример работы программы:
 
