@@ -20,10 +20,16 @@ git clone https://github.com/oksanaryzhova8/java-project-71.git
 cd java-project-71
 ```
 
+## Использование
+
 Запуск приложения:
 
 ```bash
 ./build/install/app/bin/app src/test/resources/file1.json src/test/resources/file2.json
+
+Пример работы программы:
+
+![Пример работы gendiff](images/gendiff-example.png)
 
 <details>
 <summary>Автоматические тесты Хекслета</summary>
