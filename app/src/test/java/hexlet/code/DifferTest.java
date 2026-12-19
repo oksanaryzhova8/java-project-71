@@ -72,4 +72,34 @@ class DifferTest {
 
     assertEquals(expected, actual);
   }
+
+  @Test
+  void testPlainJson() throws Exception {
+    String expected =
+        Files.readString(Path.of("src/test/resources/expected-plain.txt"))
+            .replace("\r\n", "\n")
+            .strip();
+
+    String actual =
+        Differ.generate(
+            "src/test/resources/nested-file1.json",
+            "src/test/resources/nested-file2.json",
+            "plain");
+
+    assertEquals(expected, actual);
+  }
+
+  @Test
+  void testPlainYaml() throws Exception {
+    String expected =
+        Files.readString(Path.of("src/test/resources/expected-plain.txt"))
+            .replace("\r\n", "\n")
+            .strip();
+
+    String actual =
+        Differ.generate(
+            "src/test/resources/nested-file1.yml", "src/test/resources/nested-file2.yml", "plain");
+
+    assertEquals(expected, actual);
+  }
 }

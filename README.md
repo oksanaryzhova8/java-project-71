@@ -29,13 +29,17 @@ cd java-project-71
 ./build/install/app/bin/app src/test/resources/file1.json src/test/resources/file2.json
 ```
 
-Пример сравнения JSON-файлов:
+Пример вывода в формате stylish (JSON):
 
-![Пример работы gendiff с JSON](images/gendiff-example.png)
+![Пример работы gendiff в формате stylish](images/gendiff-example.png)
 
-Пример сравнения YAML-файлов:
+Пример вывода в формате stylish (YAML):
 
 ![Пример работы gendiff с YAML](images/gendiff-yaml-example.png)
+
+Пример вывода в формате plain:
+
+![Пример работы gendiff в формате plain](images/gendiff-plain-example.png)
 
 <details>
 <summary>Автоматические тесты Хекслета</summary>

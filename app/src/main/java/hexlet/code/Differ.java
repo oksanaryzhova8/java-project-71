@@ -1,6 +1,5 @@
 package hexlet.code;
 
-import hexlet.code.formatters.Stylish;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -9,12 +8,18 @@ import java.util.Map;
 public class Differ {
 
   public static String generate(String filePath1, String filePath2) throws IOException {
+    return generate(filePath1, filePath2, "stylish");
+  }
+
+  public static String generate(String filePath1, String filePath2, String formatName)
+      throws IOException {
+
     Map<String, Object> data1 = parseFile(filePath1);
     Map<String, Object> data2 = parseFile(filePath2);
 
     var diff = DiffBuilder.build(data1, data2);
 
-    return Stylish.format(diff);
+    return Formatter.format(diff, formatName);
   }
 
   private static Map<String, Object> parseFile(String filePath) throws IOException {
