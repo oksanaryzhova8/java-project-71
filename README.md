@@ -1,4 +1,5 @@
 # Вычислитель отличий (Java)
+[![Build](https://github.com/oksanaryzhova8/java-project-71/actions/workflows/build.yml/badge.svg)](https://github.com/oksanaryzhova8/java-project-71/actions/workflows/build.yml)
 
 [![hexlet-check](https://github.com/oksanaryzhova8/java-project-71/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/oksanaryzhova8/java-project-71/actions)
 
