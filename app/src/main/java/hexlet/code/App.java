@@ -42,9 +42,7 @@ public class App implements java.util.concurrent.Callable<Integer> {
 
     @Override
     public Integer call() throws IOException {
-        Map<String, Object> data1 = readSettings(filepath1);
-        Map<String, Object> data2 = readSettings(filepath2);
-
+        System.out.println(Differ.generate(filepath1, filepath2));
         return 0;
     }
 

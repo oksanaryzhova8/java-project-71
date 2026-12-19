@@ -20,11 +20,10 @@ git clone https://github.com/oksanaryzhova8/java-project-71.git
 cd java-project-71
 ```
 
-## Использование
+Запуск приложения:
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
-
----
+```bash
+./build/install/app/bin/app src/test/resources/file1.json src/test/resources/file2.json
 
 <details>
 <summary>Автоматические тесты Хекслета</summary>
