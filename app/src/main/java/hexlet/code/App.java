@@ -1,11 +1,6 @@
 package hexlet.code;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.Map;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
@@ -30,11 +25,6 @@ public class App implements java.util.concurrent.Callable<Integer> {
       defaultValue = "stylish",
       showDefaultValue = CommandLine.Help.Visibility.ALWAYS)
   private String format;
-
-  public static Map<String, Object> readSettings(String filePath) throws IOException {
-    var content = Files.readString(Path.of(filePath));
-    return new ObjectMapper().readValue(content, new TypeReference<>() {});
-  }
 
   @Override
   public Integer call() throws IOException {

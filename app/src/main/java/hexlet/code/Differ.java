@@ -1,6 +1,8 @@
 package hexlet.code;
 
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -9,8 +11,8 @@ import java.util.TreeSet;
 public class Differ {
 
   public static String generate(String filePath1, String filePath2) throws IOException {
-    Map<String, Object> data1 = App.readSettings(filePath1);
-    Map<String, Object> data2 = App.readSettings(filePath2);
+    Map<String, Object> data1 = parseFile(filePath1);
+    Map<String, Object> data2 = parseFile(filePath2);
 
     Set<String> keys = new TreeSet<>();
     keys.addAll(data1.keySet());
@@ -40,5 +42,22 @@ public class Differ {
     }
 
     return result.append("}").toString();
+  }
+
+  private static Map<String, Object> parseFile(String filePath) throws IOException {
+    String content = Files.readString(Path.of(filePath));
+    String format = getFormat(filePath);
+
+    return Parser.parse(content, format);
+  }
+
+  private static String getFormat(String filePath) {
+    String extension = filePath.substring(filePath.lastIndexOf('.') + 1).toLowerCase();
+
+    if (extension.equals("yml")) {
+      return "yaml";
+    }
+
+    return extension;
   }
 }
