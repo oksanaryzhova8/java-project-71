@@ -41,6 +41,10 @@ cd java-project-71
 
 ![Пример работы gendiff в формате plain](images/gendiff-plain-example.png)
 
+Пример вывода в формате json:
+
+![Пример работы gendiff в формате json](images/gendiff-json-example.png)
+
 <details>
 <summary>Автоматические тесты Хекслета</summary>
 

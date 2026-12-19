@@ -2,6 +2,7 @@ package hexlet.code;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
@@ -101,5 +102,31 @@ class DifferTest {
             "src/test/resources/nested-file1.yml", "src/test/resources/nested-file2.yml", "plain");
 
     assertEquals(expected, actual);
+  }
+
+  @Test
+  void testJsonJson() throws Exception {
+    String expected = Files.readString(Path.of("src/test/resources/expected-json.json"));
+
+    String actual =
+        Differ.generate(
+            "src/test/resources/nested-file1.json", "src/test/resources/nested-file2.json", "json");
+
+    ObjectMapper mapper = new ObjectMapper();
+
+    assertEquals(mapper.readTree(expected), mapper.readTree(actual));
+  }
+
+  @Test
+  void testJsonYaml() throws Exception {
+    String expected = Files.readString(Path.of("src/test/resources/expected-json.json"));
+
+    String actual =
+        Differ.generate(
+            "src/test/resources/nested-file1.yml", "src/test/resources/nested-file2.yml", "json");
+
+    ObjectMapper mapper = new ObjectMapper();
+
+    assertEquals(mapper.readTree(expected), mapper.readTree(actual));
   }
 }
